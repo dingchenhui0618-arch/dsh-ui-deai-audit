@@ -1,0 +1,20 @@
+node_modules/
+.ui-deai-audit/
+coverage/
+dist/
+*.log
+*.tmp
+*.bak
+
+# credentials never enter this repository
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+.credentials.yaml
+
+.DS_Store
+Thumbs.db

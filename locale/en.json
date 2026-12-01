@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "UI de-AI audit",
+    "description": "Mechanically checks six delivery gates on real HTML/CSS/TSX artifacts and reports findings with file:line plus a real browser screenshot."
+  },
+  "panel": {
+    "title": "Delivery gates",
+    "subtitle": "Six mechanical rules on real artifacts"
+  }
+}

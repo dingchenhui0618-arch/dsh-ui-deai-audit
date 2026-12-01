@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "UI 去 AI 味审计",
+    "description": "对真实 HTML/CSS/TSX 产物机械检查六条交付门槛，输出带文件行号与真实浏览器截图的报告。"
+  },
+  "panel": {
+    "title": "交付门槛",
+    "subtitle": "六条硬规则，逐行定位"
+  }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>构建遥测 · 通过六条门槛的示例</title>
+<style>
+:root{
+  --bg:#07080b;
+  --surface:#0e1016;
+  --border:#242833;
+  --text:#f4f5f7;
+  --muted:#9298a6;
+  --accent:#7aa2ff;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter","Noto Sans SC","PingFang SC","Segoe UI",sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{max-width:1120px;margin:0 auto;padding:32px 24px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--border);border-radius:8px;color:var(--accent);background:var(--surface)}
+.kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+h1{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0}
+.top-meta{font-size:12px;color:var(--muted);text-align:right}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px}
+.cell{padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.cell b{display:block;font-size:28px;line-height:1.1;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cell span{display:block;margin-top:4px;font-size:11px;color:var(--muted)}
+.cell.accent b{color:var(--accent)}
+.cell.warn b{color:var(--accent)}
+.section{margin-top:32px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}
+.section-head h2{font-size:16px;font-weight:600;margin:0}
+.section-head p{font-size:11px;color:var(--muted);margin:0}
+.actions{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.btn:hover{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn svg{width:14px;height:14px}
+.runs{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+.run{display:grid;grid-template-columns:96px 1fr 120px 96px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);font-size:12px}
+.run:last-child{border-bottom:0}
+.run-id{font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;color:var(--muted)}
+.run-name{font-weight:500}
+.run-status{color:var(--muted)}
+.run-time{font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;color:var(--muted);text-align:right}
+.empty-state{padding:24px;border:1px dashed var(--border);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.6}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:32px;padding-top:16px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
+.footer code{font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;color:var(--text)}
+@media (max-width:800px){
+  .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .run{grid-template-columns:72px 1fr 88px}
+  .run-time{display:none}
+  .top{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M3 5h14M3 9h9M3 13h11M3 17h6"/>
+          <path d="M13 16l2 2 3-4"/>
+        </svg>
+      </span>
+      <div>
+        <p class="kicker">Build telemetry</p>
+        <h1>构建遥测</h1>
+      </div>
+    </div>
+    <div class="top-meta">最近 24 小时 · 时区 Asia/Shanghai<br>数据来自本地运行记录</div>
+  </header>
+
+  <section class="summary" aria-label="构建统计">
+    <div class="cell"><b>128</b><span>本周构建</span></div>
+    <div class="cell accent"><b>99.2%</b><span>部署成功率</span></div>
+    <div class="cell"><b>42 ms</b><span>p95 延迟</span></div>
+    <div class="cell"><b>2</b><span>失败构建</span></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>最近运行</h2>
+        <p>按开始时间倒序 · 只保留 7 天</p>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 10h14M10 3v14"/></svg>
+          新建流水线
+        </button>
+        <button class="btn primary" type="button">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 10.5l4 4 8-9"/></svg>
+          查看构建记录
+        </button>
+      </div>
+    </div>
+    <div class="runs">
+      <div class="run"><span class="run-id">#4821</span><span class="run-name">web · main</span><span class="run-status">42 ms · 通过</span><span class="run-time">13:24</span></div>
+      <div class="run"><span class="run-id">#4820</span><span class="run-name">api · release/1.4</span><span class="run-status">68 ms · 通过</span><span class="run-time">12:58</span></div>
+      <div class="run"><span class="run-id">#4819</span><span class="run-name">docs · main</span><span class="run-status">31 ms · 通过</span><span class="run-time">12:40</span></div>
+      <div class="run"><span class="run-id">#4818</span><span class="run-name">web · fix/nav</span><span class="run-status">失败 · 缺少 token</span><span class="run-time">11:52</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>空状态</h2><p>没有数据时的写法</p></div></div>
+    <div class="empty-state">暂无失败构建。下一次运行完成后，结果会写在这里；也可以查看完整日志。</div>
+  </section>
+
+  <footer class="footer">
+    <span>本地审计 · 无外部依赖</span>
+    <span>示例文件 <code>examples/good/index.html</code></span>
+  </footer>
+</main>
+</body>
+</html>
